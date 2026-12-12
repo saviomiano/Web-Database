@@ -12,6 +12,9 @@ const MONGO_URI =
   process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/sports_scores';
 // Reference [Weeks 9 & 11]: Parse and serve static files
 app.use(express.json());
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Reference [Weeks 11-12]: Mongoose Schema and Model with constraints and timestamps
