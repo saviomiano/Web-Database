@@ -94,14 +94,24 @@ async function seedInitialSports() {
   const total = await Sport.countDocuments();
 
   if (total === 0) {
-    await Sport.insertMany([
+    const initialSports = [
       { sport_id: 1, sport: 'Racing', score: 75 },
       { sport_id: 2, sport: 'Skateboard', score: 82 },
       { sport_id: 3, sport: 'Football', score: 64 },
       { sport_id: 4, sport: 'Tennis', score: 90 },
       { sport_id: 5, sport: 'Basketball', score: 55 },
       { sport_id: 6, sport: 'Baseball', score: 70 }
-    ]);
+    ];
+
+    await Sport.bulkWrite(
+      initialSports.map((sport) => ({
+        updateOne: {
+          filter: { sport_id: sport.sport_id },
+          update: { $setOnInsert: sport },
+          upsert: true
+        }
+      }))
+    );
   }
 }
 // Reference [Week 12 CRUD]: Keep sport_id after deleting a record
@@ -116,6 +126,7 @@ async function renumberSports() {
 // Reference [Weeks 9, 11, 12]: Read all sports with Mongoose find()
 app.get('/api/sports', async (req, res) => {
   try {
+    await seedInitialSports();
     const sports = await Sport.find().sort({ sport_id: 1 });
     res.json(sports.map(formatSport));
   } catch (err) {
@@ -142,6 +153,7 @@ app.get('/api/sports/:id', async (req, res) => {
 // Reference [Week 12 CRUD]: Create a new sport and Mongoose save()
 app.post('/api/sports', async (req, res) => {
   try {
+    await seedInitialSports();
     const count = await Sport.countDocuments();
 
     if (count >= 100) {
@@ -193,6 +205,7 @@ app.delete('/api/sports/:id', async (req, res) => {
     }
 
     await renumberSports();
+    await seedInitialSports();
     res.status(204).send();
   } catch (err) {
     if (err.name === 'CastError') {
