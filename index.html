@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <title>Sports Scores</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="public/styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <h1>Sports Scores</h1>
   <!-- Reference [Week 13]: Status message area for feedback -->
-  <p id="statusText" role="status"></p>
+  <p id="statusText" role="status">Sports are saved only in this browser.</p>
   <canvas id="sportsChart"></canvas>
   <!-- Reference [Week 12 CRUD]: Makes form and validation error output -->
   <form id="addSportForm">
@@ -31,7 +31,6 @@
     </thead>
     <tbody id="tableBody"></tbody>
   </table>
-  <!-- Reference [Week 6 AJAX]: Client-side script doing fetch() requests and DOM updates -->
-  <script src="app.js"></script>
+  <script src="public/app.js"></script>
 </body>
 </html>
