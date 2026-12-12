@@ -4,6 +4,7 @@ require('dotenv').config();
 // Reference [Weeks 9-12]: Express server and Mongoose ODM setup
 const express = require('express');
 const mongoose = require('mongoose');
+const path = require('path');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -11,7 +12,7 @@ const MONGO_URI =
   process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/sports_scores';
 // Reference [Weeks 9 & 11]: Parse and serve static files
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Reference [Weeks 11-12]: Mongoose Schema and Model with constraints and timestamps
 const sportSchema = new mongoose.Schema(

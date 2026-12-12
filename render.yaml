@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: web-database
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/sports
+    envVars:
+      - key: MONGO_URI
+        sync: false
