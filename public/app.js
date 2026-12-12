@@ -1,5 +1,5 @@
 let sportsChart;
-const API_BASE_URL = 'https://web-database-api.onrender.com';
+const API_BASE_URL = 'https://web-u2ws.onrender.com';
 
 // Reference [Week 13]: displaying loading status and error messages
 function showStatus(message) {
