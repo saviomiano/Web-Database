@@ -1,4 +1,6 @@
 let sportsChart;
+const API_BASE_URL = 'https://web-database-api.onrender.com';
+
 // Reference [Week 13]: displaying loading status and error messages
 function showStatus(message) {
   document.getElementById('statusText').textContent = message;
@@ -63,7 +65,7 @@ async function loadSports() {
   showError('');
 
   try {
-    const response = await fetch('/api/sports');
+    const response = await fetch(`${API_BASE_URL}/api/sports`);
     const sports = await response.json();
 
     if (!response.ok) {
@@ -88,13 +90,13 @@ document.getElementById('addSportForm').addEventListener('submit', async (event)
   const score = Number(document.getElementById('scoreInput').value);
 
   try {
-    const response = await fetch('/api/sports', {
+    const response = await fetch(`${API_BASE_URL}/api/sports`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ sport, score })
     });
-    const result = await response.json();
 
+    const result = await response.json();
     if (!response.ok) {
       showError(result.error || 'Could not add sport.');
       return;
@@ -117,7 +119,7 @@ document.getElementById('tableBody').addEventListener('click', async (event) => 
   showError('');
 
   try {
-    const response = await fetch(`/api/sports/${button.dataset.id}`, {
+    const response = await fetch(`${API_BASE_URL}/api/sports/${button.dataset.id}`, {
       method: 'DELETE'
     });
 
