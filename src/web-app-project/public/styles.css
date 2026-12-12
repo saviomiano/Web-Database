@@ -1,0 +1,82 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #1f2937;
+  max-width: 960px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+h1 {
+  color: #111827;
+  text-align: center;
+}
+
+canvas,
+#addSportForm,
+table {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  margin-top: 16px;
+}
+
+canvas,
+#addSportForm {
+  padding: 14px;
+}
+
+input {
+  padding: 7px 9px;
+  margin-right: 6px;
+  margin-bottom: 6px;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+}
+
+button {
+  padding: 7px 14px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+.delete-button {
+  background-color: #dc2626;
+}
+
+.delete-button:hover {
+  background-color: #b91c1c;
+}
+
+#statusText {
+  color: #374151;
+  margin: 8px 0 0;
+}
+
+#errorText {
+  color: #dc2626;
+  margin: 8px 0 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background-color: #e5e7eb;
+}
