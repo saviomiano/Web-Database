@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: web-database-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/sports
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: FRONTEND_ORIGINS
+        value: https://saviomiano.github.io
