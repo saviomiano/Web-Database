@@ -10,8 +10,28 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const MONGO_URI =
   process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/sports_scores';
+const FRONTEND_ORIGINS = (process.env.FRONTEND_ORIGINS || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 // Reference [Weeks 9 & 11]: Parse and serve static files
 app.use(express.json());
+app.use('/api', (req, res, next) => {
+  const origin = req.get('Origin');
+
+  if (origin && FRONTEND_ORIGINS.includes(origin)) {
+    res.set('Access-Control-Allow-Origin', origin);
+    res.set('Vary', 'Origin');
+    res.set('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
+    res.set('Access-Control-Allow-Headers', 'Content-Type');
+  }
+
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
